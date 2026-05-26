@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Step 4: Implement Responsive Design Basics (Mobile-First Styling)
+   ========================================================================== */
+
+/* Menggunakan unit relatif (rem, %, viewport units) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background-color: #f4f6f9;
+  color: #333;
+  padding: 1rem; /* Menggunakan rem */
+}
+
+/* Base styling untuk elemen semantik */
+.main-header {
+  background-color: #1a252f;
+  color: #fff;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.navigation {
+  background-color: #34495e;
+  padding: 0.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.navigation ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.navigation a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  background-color: #1a252f;
+  color: white;
+  border-radius: 8px;
+}
+
+/* Styling dasar untuk kartu konten di dalam main */
+.card {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid #3498db;
+}
+
+.card h2 {
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+/* --------------------------------------------------------------------------
+   Step 6.1: Grid Container Setup (Default Mobile Layout)
+   --------------------------------================================---------- */
+.grid-container {
+  display: grid;
+  gap: 1rem; /* Menentukan jarak antar kolom/baris sesuai instruksi */
+
+  /* Secara default pada mobile, grid diatur 1 kolom (menumpuk vertikal) */
+  grid-template-columns: 1fr;
+}
+
+/* ==========================================================================
+   Step 5 & 6.2: Media Queries & Responsive Grid Behavior
+   ========================================================================== */
+
+/* --- BREAKPOINT 1: TABLET (min-width: 768px) --- */
+@media (min-width: 768px) {
+  body {
+    padding: 2rem;
+  }
+
+  /* Mengubah grid menjadi 2 kolom di layar tablet */
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .main-header h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* --- BREAKPOINT 2: DESKTOP (min-width: 1024px) --- */
+@media (min-width: 1024px) {
+  /* Mengubah layout menjadi lebih luas dengan 4 kolom sejajar di desktop */
+  .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Variasi visual opsional: memperbesar padding kartu saat di desktop */
+  .card {
+    padding: 2rem;
+  }
+}
